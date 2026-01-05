@@ -1,16 +1,22 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-
+import { BrowserRouter } from "react-router-dom";
+import AppLayout from "./components/layout/AppLayout"
+import Navbar from "./components/layout/Navbar"
+import AppRoutes from "./routes/AppRoutes"
+import { AuthProvider } from "./context/AuthContext"
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <h1 className='text-3xl'>Aryan Divate is the greatest</h1>
-    </>
-  )
+    <BrowserRouter>
+      <AuthProvider>
+        <AppLayout>
+          <Navbar />
+          <main className="p-6">
+            <AppRoutes />
+          </main>
+        </AppLayout>
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
